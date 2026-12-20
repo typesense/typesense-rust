@@ -53,3 +53,23 @@ async fn create_nl_search_model() {
         .unwrap();
     assert_eq!(result.id, "books");
 }
+
+#[tokio::test]
+async fn retrieve_nl_search_model() {
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .and(path("/nl_search_models/books"))
+        .respond_with(
+            ResponseTemplate::new(200).set_body_json(json!({"id":"books","max_bytes":512})),
+        )
+        .expect(1)
+        .mount(&server)
+        .await;
+
+    let result = client(&server)
+        .nl_search_model("books")
+        .retrieve()
+        .await
+        .unwrap();
+    assert_eq!(result.max_bytes, Some(512));
+}

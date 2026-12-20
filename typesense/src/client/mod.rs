@@ -929,6 +929,15 @@ impl Client {
         nl_search_models::NlSearchModels { client: self }
     }
 
+    /// Manage a natural language search model by ID.
+    #[inline]
+    pub fn nl_search_model<'a>(&'a self, model_id: &'a str) -> nl_search_models::NlSearchModel<'a> {
+        nl_search_models::NlSearchModel {
+            client: self,
+            model_id,
+        }
+    }
+
     /// Provides access to top-level, non-namespaced API endpoints like `health` and `debug`.
     /// # Example
     /// ```no_run

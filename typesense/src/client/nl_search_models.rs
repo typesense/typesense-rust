@@ -26,3 +26,21 @@ impl NlSearchModels<'_> {
         execute_wrapper!(self, api::create_nl_search_model, params)
     }
 }
+
+/// Created by calling `client.nl_search_model(model_id)`.
+pub struct NlSearchModel<'a> {
+    pub(super) client: &'a Client,
+    pub(super) model_id: &'a str,
+}
+
+impl NlSearchModel<'_> {
+    /// Retrieves this model's configuration.
+    pub async fn retrieve(
+        &self,
+    ) -> Result<models::NlSearchModelSchema, Error<api::RetrieveNlSearchModelError>> {
+        let params = api::RetrieveNlSearchModelParams {
+            model_id: self.model_id.into(),
+        };
+        execute_wrapper!(self, api::retrieve_nl_search_model, params)
+    }
+}
