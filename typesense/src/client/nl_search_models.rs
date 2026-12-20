@@ -55,4 +55,14 @@ impl NlSearchModel<'_> {
         };
         execute_wrapper!(self, api::update_nl_search_model, params)
     }
+
+    /// Deletes this model and returns its ID.
+    pub async fn delete(
+        &self,
+    ) -> Result<models::NlSearchModelDeleteSchema, Error<api::DeleteNlSearchModelError>> {
+        let params = api::DeleteNlSearchModelParams {
+            model_id: self.model_id.into(),
+        };
+        execute_wrapper!(self, api::delete_nl_search_model, params)
+    }
 }
