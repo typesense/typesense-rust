@@ -9,6 +9,7 @@ mod documents_test;
 mod http_builder_test;
 mod keys_test;
 mod multi_search_test;
+mod nl_search_models_test;
 mod operations_test;
 mod presets_test;
 mod stemming_dictionaries_test;
