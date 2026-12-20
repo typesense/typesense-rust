@@ -4,10 +4,11 @@
 mod events;
 mod rule;
 mod rules;
-use crate::Client;
+use crate::{Client, Error, execute_wrapper, models};
 use events::Events;
 use rule::Rule;
 use rules::Rules;
+use typesense_codegen::apis::analytics_api;
 
 /// Provides methods for interacting with Typesense analytics rules and events.
 ///
@@ -42,5 +43,12 @@ impl<'a> Analytics<'a> {
     #[inline]
     pub fn events(&self) -> Events<'a> {
         Events::new(self.client)
+    }
+
+    /// Returns the sizes of the in-memory analytics buffers and queues.
+    pub async fn status(
+        &self,
+    ) -> Result<models::AnalyticsStatus, Error<analytics_api::GetAnalyticsStatusError>> {
+        execute_wrapper!(self, analytics_api::get_analytics_status)
     }
 }
