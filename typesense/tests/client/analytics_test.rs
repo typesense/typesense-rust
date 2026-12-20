@@ -263,4 +263,18 @@ mod buffer_tests {
         let result = client(&server).analytics().status().await.unwrap();
         assert_eq!(result.query_log_events, Some(7));
     }
+
+    #[tokio::test]
+    async fn flush_analytics() {
+        let server = MockServer::start().await;
+        Mock::given(method("POST"))
+            .and(path("/analytics/flush"))
+            .respond_with(ResponseTemplate::new(200).set_body_json(json!({"ok":true})))
+            .expect(1)
+            .mount(&server)
+            .await;
+
+        let result = client(&server).analytics().flush().await.unwrap();
+        assert!(result.ok);
+    }
 }

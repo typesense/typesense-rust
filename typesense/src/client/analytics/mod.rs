@@ -51,4 +51,12 @@ impl<'a> Analytics<'a> {
     ) -> Result<models::AnalyticsStatus, Error<analytics_api::GetAnalyticsStatusError>> {
         execute_wrapper!(self, analytics_api::get_analytics_status)
     }
+
+    /// Triggers a flush of in-memory analytics data to persistent storage.
+    pub async fn flush(
+        &self,
+    ) -> Result<models::AnalyticsEventCreateResponse, Error<analytics_api::FlushAnalyticsError>>
+    {
+        execute_wrapper!(self, analytics_api::flush_analytics)
+    }
 }
