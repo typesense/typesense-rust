@@ -29,3 +29,27 @@ async fn list_nl_search_models() {
     let result = client(&server).nl_search_models().retrieve().await.unwrap();
     assert_eq!(result[0].id, "books");
 }
+
+#[tokio::test]
+async fn create_nl_search_model() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path("/nl_search_models"))
+        .and(wiremock::matchers::body_json(
+            json!({"model_name":"openai/gpt-4"}),
+        ))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({"id":"books"})))
+        .expect(1)
+        .mount(&server)
+        .await;
+
+    let result = client(&server)
+        .nl_search_models()
+        .create(typesense::models::NlSearchModelCreateSchema {
+            model_name: Some("openai/gpt-4".into()),
+            ..Default::default()
+        })
+        .await
+        .unwrap();
+    assert_eq!(result.id, "books");
+}

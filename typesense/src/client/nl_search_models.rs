@@ -14,4 +14,15 @@ impl NlSearchModels<'_> {
     ) -> Result<Vec<models::NlSearchModelSchema>, Error<api::RetrieveAllNlSearchModelsError>> {
         execute_wrapper!(self, api::retrieve_all_nl_search_models)
     }
+
+    /// Registers a natural language search model.
+    pub async fn create(
+        &self,
+        schema: models::NlSearchModelCreateSchema<'_>,
+    ) -> Result<models::NlSearchModelSchema, Error<api::CreateNlSearchModelError>> {
+        let params = api::CreateNlSearchModelParams {
+            nl_search_model_create_schema: schema,
+        };
+        execute_wrapper!(self, api::create_nl_search_model, params)
+    }
 }
