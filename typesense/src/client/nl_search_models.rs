@@ -43,4 +43,16 @@ impl NlSearchModel<'_> {
         };
         execute_wrapper!(self, api::retrieve_nl_search_model, params)
     }
+
+    /// Updates this model's configuration.
+    pub async fn update(
+        &self,
+        schema: models::NlSearchModelUpdateSchema<'_>,
+    ) -> Result<models::NlSearchModelSchema, Error<api::UpdateNlSearchModelError>> {
+        let params = api::UpdateNlSearchModelParams {
+            model_id: self.model_id.into(),
+            nl_search_model_update_schema: schema,
+        };
+        execute_wrapper!(self, api::update_nl_search_model, params)
+    }
 }

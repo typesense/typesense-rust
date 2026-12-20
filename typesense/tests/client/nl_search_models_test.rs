@@ -73,3 +73,27 @@ async fn retrieve_nl_search_model() {
         .unwrap();
     assert_eq!(result.max_bytes, Some(512));
 }
+
+#[tokio::test]
+async fn update_nl_search_model() {
+    let server = MockServer::start().await;
+    Mock::given(method("PUT"))
+        .and(path("/nl_search_models/books"))
+        .and(wiremock::matchers::body_json(json!({"max_bytes":1024})))
+        .respond_with(
+            ResponseTemplate::new(200).set_body_json(json!({"id":"books","max_bytes":1024})),
+        )
+        .expect(1)
+        .mount(&server)
+        .await;
+
+    let result = client(&server)
+        .nl_search_model("books")
+        .update(typesense::models::NlSearchModelUpdateSchema {
+            max_bytes: Some(1024),
+            ..Default::default()
+        })
+        .await
+        .unwrap();
+    assert_eq!(result.max_bytes, Some(1024));
+}
