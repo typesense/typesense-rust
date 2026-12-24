@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **actions** | **Vec<String>** |  | 
 **collections** | **Vec<String>** |  | 
 **expires_at** | Option<**i64**> |  | [optional]
+**autodelete** | Option<**bool**> | Delete the key once it has expired, instead of keeping it. Expired keys are purged hourly. Default: false.  | [optional]
 **id** | Option<**i64**> |  | [optional][readonly]
 **value_prefix** | Option<**String**> |  | [optional][readonly]
 

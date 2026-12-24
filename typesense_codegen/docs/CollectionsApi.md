@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 ## create_collection
 
-> models::CollectionResponse create_collection(collection_schema)
+> models::CollectionResponse create_collection(collection_schema, src_name, copy_documents)
 Create a new collection
 
 When a collection is created, we give it a name and describe the fields that will be indexed from the documents added to the collection.
@@ -29,6 +29,8 @@ When a collection is created, we give it a name and describe the fields that wil
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **collection_schema** | [**CollectionSchema**](CollectionSchema.md) | The collection object to be created | [required] |
+**src_name** | Option<**String**> | Name of an existing collection to clone. The new collection copies its fields and settings, but not its `metadata`, and only `name` is read from the request body.  |  |
+**copy_documents** | Option<**bool**> | With `src_name`, also copy the source collection's documents. The server only checks that the parameter is present, so any value, including `false`, copies them.  |  |
 
 ### Return type
 
@@ -76,7 +78,7 @@ Name | Type | Description  | Required | Notes
 
 ## delete_collection
 
-> models::CollectionResponse delete_collection(collection_name)
+> models::CollectionResponse delete_collection(collection_name, compact_store)
 Delete a collection
 
 Permanently drops a collection. This action cannot be undone. For large collections, this might have an impact on read latencies.
@@ -87,6 +89,7 @@ Permanently drops a collection. This action cannot be undone. For large collecti
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **collection_name** | **String** | The name of the collection to delete | [required] |
+**compact_store** | Option<**bool**> | Compact the on-disk store's key range for the collection after deleting it, to reclaim disk space immediately. Default: false.  |  |
 
 ### Return type
 

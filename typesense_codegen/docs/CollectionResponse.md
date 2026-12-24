@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **synonym_sets** | Option<**Vec<String>**> | List of synonym set names to associate with this collection | [optional]
 **enable_nested_fields** | Option<**bool**> | Enables experimental support at a collection level for nested object or object array fields. This field is only available if the Typesense server is version `0.24.0.rcn34` or later. | [optional][default to false]
 **symbols_to_index** | Option<**Vec<String>**> | List of symbols or special characters to be indexed.  | [optional][default to []]
+**curation_sets** | Option<**Vec<String>**> | List of curation set names to associate with this collection | [optional]
 **voice_query_model** | Option<[**models::VoiceQueryModelCollectionConfig**](VoiceQueryModelCollectionConfig.md)> |  | [optional]
 **metadata** | Option<[**serde_json::Value**](.md)> | Optional details about the collection, e.g., when it was created, who created it etc.  | [optional]
 **num_documents** | **i64** | Number of documents in the collection | [readonly]

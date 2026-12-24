@@ -51,6 +51,8 @@ where
     /// A `Result` containing the strongly-typed document `D` if successful.
     pub async fn retrieve(&self) -> Result<D, Error<documents_api::GetDocumentError>> {
         let params = documents_api::GetDocumentParams {
+            include_fields: None,
+            exclude_fields: None,
             collection_name: self.collection_name.into(),
             document_id: self.document_id.as_ref().into(),
         };
@@ -68,6 +70,7 @@ where
     /// A `Result` containing the deleted document deserialized into `D`.
     pub async fn delete(&self) -> Result<D, Error<documents_api::DeleteDocumentError>> {
         let params = documents_api::DeleteDocumentParams {
+            ignore_not_found: None,
             collection_name: self.collection_name.into(),
             document_id: self.document_id.as_ref().into(),
         };
