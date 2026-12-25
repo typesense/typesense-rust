@@ -208,6 +208,23 @@ async fn logic_test_analytics_rules_and_events_lifecycle() {
     );
 }
 
+#[cfg_attr(not(target_arch = "wasm32"), tokio::test)]
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+async fn analytics_status_reports_buffer_sizes() {
+    let status = get_client().analytics().status().await.unwrap();
+
+    // Other tests can enqueue events while this request is in flight.
+    assert!(status.query_log_events.is_some_and(|count| count >= 0));
+    assert!(status.doc_log_events.is_some_and(|count| count >= 0));
+}
+
+#[cfg_attr(not(target_arch = "wasm32"), tokio::test)]
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+async fn analytics_flush_is_acknowledged() {
+    let response = get_client().analytics().flush().await.unwrap();
+    assert!(response.ok);
+}
+
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tokio_test {
     use super::*;
@@ -229,5 +246,52 @@ mod wasm_test {
     async fn test_analytics_rules_and_events_lifecycle() {
         console_error_panic_hook::set_once();
         logic_test_analytics_rules_and_events_lifecycle().await;
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+mod buffer_tests {
+    use serde_json::json;
+    use typesense::{Client, ExponentialBackoff};
+    use wiremock::{
+        Mock, MockServer, ResponseTemplate,
+        matchers::{method, path},
+    };
+
+    fn client(server: &MockServer) -> Client {
+        Client::builder()
+            .nodes(vec![server.uri()])
+            .api_key("test")
+            .retry_policy(ExponentialBackoff::builder().build_with_max_retries(0))
+            .build()
+            .unwrap()
+    }
+
+    #[tokio::test]
+    async fn analytics_status() {
+        let server = MockServer::start().await;
+        Mock::given(method("GET"))
+            .and(path("/analytics/status"))
+            .respond_with(ResponseTemplate::new(200).set_body_json(json!({"query_log_events": 7})))
+            .expect(1)
+            .mount(&server)
+            .await;
+
+        let result = client(&server).analytics().status().await.unwrap();
+        assert_eq!(result.query_log_events, Some(7));
+    }
+
+    #[tokio::test]
+    async fn flush_analytics() {
+        let server = MockServer::start().await;
+        Mock::given(method("POST"))
+            .and(path("/analytics/flush"))
+            .respond_with(ResponseTemplate::new(200).set_body_json(json!({"ok":true})))
+            .expect(1)
+            .mount(&server)
+            .await;
+
+        let result = client(&server).analytics().flush().await.unwrap();
+        assert!(result.ok);
     }
 }
