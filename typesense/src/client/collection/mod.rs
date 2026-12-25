@@ -62,6 +62,29 @@ where
         execute_wrapper!(self, collections_api::get_collection, params)
     }
 
+    /// Creates a new collection with this collection's fields and settings.
+    /// Metadata is excluded. Pass `true` to also copy the documents.
+    ///
+    /// ```no_run
+    /// # async fn example(client: &typesense::Client) {
+    /// let products = client.collection_schemaless("products");
+    /// let staging = products.clone_to("products_staging", false).await.unwrap();
+    /// # }
+    /// ```
+    pub async fn clone_to(
+        &self,
+        name: impl Into<Cow<'_, str>>,
+        copy_documents: bool,
+    ) -> Result<models::CollectionResponse, Error<collections_api::CreateCollectionError>> {
+        let params = collections_api::CreateCollectionParams {
+            collection_schema: models::CollectionSchema::new(name.into(), Vec::new()),
+            src_name: Some(self.collection_name.as_ref().into()),
+            // Typesense checks for the parameter's presence and clones even when its value is false.
+            copy_documents: copy_documents.then_some(true),
+        };
+        execute_wrapper!(self, collections_api::create_collection, params)
+    }
+
     /// Permanently drops a collection.
     #[inline]
     pub async fn delete(
