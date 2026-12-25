@@ -208,6 +208,23 @@ async fn logic_test_analytics_rules_and_events_lifecycle() {
     );
 }
 
+#[cfg_attr(not(target_arch = "wasm32"), tokio::test)]
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+async fn analytics_status_reports_buffer_sizes() {
+    let status = get_client().analytics().status().await.unwrap();
+
+    // Other tests can enqueue events while this request is in flight.
+    assert!(status.query_log_events.is_some_and(|count| count >= 0));
+    assert!(status.doc_log_events.is_some_and(|count| count >= 0));
+}
+
+#[cfg_attr(not(target_arch = "wasm32"), tokio::test)]
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+async fn analytics_flush_is_acknowledged() {
+    let response = get_client().analytics().flush().await.unwrap();
+    assert!(response.ok);
+}
+
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tokio_test {
     use super::*;
