@@ -316,6 +316,47 @@ mod tokio_test {
     use super::*;
 
     #[tokio::test]
+    async fn export_batch_size_is_optional() {
+        use wiremock::{
+            Mock, MockServer, ResponseTemplate,
+            matchers::{method, path, query_param, query_param_is_missing},
+        };
+
+        let server = MockServer::start().await;
+        let client = typesense::Client::builder()
+            .nodes(vec![server.uri()])
+            .api_key("test")
+            .build()
+            .unwrap();
+        let books = client.collection_schemaless("books");
+        let jsonl = r#"{"id":"1"}"#;
+
+        for batch_size in [None, Some(250)] {
+            let request =
+                Mock::given(method("GET")).and(path("/collections/books/documents/export"));
+            let request = match batch_size {
+                Some(size) => request.and(query_param("batch_size", size.to_string())),
+                None => request.and(query_param_is_missing("batch_size")),
+            };
+            request
+                .respond_with(ResponseTemplate::new(200).set_body_string(jsonl))
+                .expect(1)
+                .mount(&server)
+                .await;
+
+            let result = books
+                .documents()
+                .export_jsonl(ExportDocumentsParameters {
+                    batch_size,
+                    ..Default::default()
+                })
+                .await
+                .unwrap();
+            assert_eq!(result, jsonl);
+        }
+    }
+
+    #[tokio::test]
     async fn test_schemaless_document_lifecycle() {
         run_test_schemaless_document_lifecycle().await;
     }

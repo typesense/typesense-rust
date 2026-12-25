@@ -35,6 +35,8 @@ docs/CreateAnalyticsRuleRequest.md
 docs/CurationExclude.md
 docs/CurationInclude.md
 docs/CurationItemCreateSchema.md
+docs/CurationItemCreateSchemaDiversity.md
+docs/CurationItemCreateSchemaDiversitySimilarityMetricInner.md
 docs/CurationItemDeleteSchema.md
 docs/CurationItemSchema.md
 docs/CurationRule.md
@@ -57,6 +59,8 @@ docs/FacetCountsStats.md
 docs/Field.md
 docs/FieldEmbed.md
 docs/FieldEmbedModelConfig.md
+docs/FieldEmbedModelConfigServiceAccount.md
+docs/FieldHnswParams.md
 docs/GetCollectionsParameters.md
 docs/HealthApi.md
 docs/HealthStatus.md
@@ -70,6 +74,7 @@ docs/MultiSearchResult.md
 docs/MultiSearchResultItem.md
 docs/MultiSearchSearchesParameter.md
 docs/NlSearchModelBase.md
+docs/NlSearchModelBaseServiceAccount.md
 docs/NlSearchModelCreateSchema.md
 docs/NlSearchModelDeleteSchema.md
 docs/NlSearchModelSchema.md
@@ -167,6 +172,8 @@ src/models/create_analytics_rule_request.rs
 src/models/curation_exclude.rs
 src/models/curation_include.rs
 src/models/curation_item_create_schema.rs
+src/models/curation_item_create_schema_diversity.rs
+src/models/curation_item_create_schema_diversity_similarity_metric_inner.rs
 src/models/curation_item_delete_schema.rs
 src/models/curation_item_schema.rs
 src/models/curation_rule.rs
@@ -186,6 +193,8 @@ src/models/facet_counts_stats.rs
 src/models/field.rs
 src/models/field_embed.rs
 src/models/field_embed_model_config.rs
+src/models/field_embed_model_config_service_account.rs
+src/models/field_hnsw_params.rs
 src/models/get_collections_parameters.rs
 src/models/health_status.rs
 src/models/import_documents_parameters.rs
@@ -198,6 +207,7 @@ src/models/multi_search_result.rs
 src/models/multi_search_result_item.rs
 src/models/multi_search_searches_parameter.rs
 src/models/nl_search_model_base.rs
+src/models/nl_search_model_base_service_account.rs
 src/models/nl_search_model_create_schema.rs
 src/models/nl_search_model_delete_schema.rs
 src/models/nl_search_model_schema.rs

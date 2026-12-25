@@ -57,6 +57,8 @@ where
         params: Option<DocumentIndexParameters>,
     ) -> Result<serde_json::Value, Error<documents_api::IndexDocumentError>> {
         let params = documents_api::IndexDocumentParams {
+            remote_embedding_timeout_ms: None,
+            remote_embedding_num_tries: None,
             collection_name: self.collection_name.into(),
             body: document,
             action: Some(action.into()),
@@ -87,13 +89,17 @@ where
             batch_size: params.batch_size,
             dirty_values: params.dirty_values,
             remote_embedding_batch_size: params.remote_embedding_batch_size,
+            remote_embedding_num_tries: params.remote_embedding_num_tries,
+            remote_embedding_timeout_ms: params.remote_embedding_timeout_ms,
             return_doc: params.return_doc,
             return_id: params.return_id,
         };
         execute_wrapper!(self, documents_api::import_documents, params)
     }
 
-    /// Exports all documents in a collection in JSONL format.
+    /// Exports matching documents in JSONL format.
+    /// Set `batch_size` to control how many documents the server sends per chunk.
+    /// This method returns the complete export as a single string.
     ///
     /// # Arguments
     /// * `params` - An `ExportDocumentsParameters` struct containing options like `filter_by` and `include_fields`.
@@ -102,6 +108,7 @@ where
         params: ExportDocumentsParameters<'_>,
     ) -> Result<String, Error<documents_api::ExportDocumentsError>> {
         let params = documents_api::ExportDocumentsParams {
+            batch_size: params.batch_size,
             collection_name: self.collection_name.into(),
             exclude_fields: params.exclude_fields,
             filter_by: params.filter_by,
@@ -142,14 +149,18 @@ where
             collection_name: self.collection_name.into(),
 
             // Map all corresponding fields directly.
+            analytics_tag: params.analytics_tag,
             cache_ttl: params.cache_ttl,
             conversation: params.conversation,
             conversation_id: params.conversation_id,
             conversation_model_id: params.conversation_model_id,
+            demote_synonym_match: params.demote_synonym_match,
+            diversity_lambda: params.diversity_lambda,
             drop_tokens_mode: params.drop_tokens_mode,
             drop_tokens_threshold: params.drop_tokens_threshold,
             enable_highlight_v1: params.enable_highlight_v1,
             enable_curations: params.enable_curations,
+            enable_lazy_filter: params.enable_lazy_filter,
             enable_synonyms: params.enable_synonyms,
             enable_typos_for_alpha_numerical_tokens: params.enable_typos_for_alpha_numerical_tokens,
             enable_typos_for_numerical_tokens: params.enable_typos_for_numerical_tokens,
@@ -157,12 +168,17 @@ where
             exhaustive_search: params.exhaustive_search,
             facet_by: params.facet_by,
             facet_query: params.facet_query,
+            facet_query_num_typos: params.facet_query_num_typos,
             facet_return_parent: params.facet_return_parent,
+            facet_sample_percent: params.facet_sample_percent,
+            facet_sample_slope: params.facet_sample_slope,
+            facet_sample_threshold: params.facet_sample_threshold,
             facet_strategy: params.facet_strategy,
             filter_by: params.filter_by,
             filter_curated_hits: params.filter_curated_hits,
             group_by: params.group_by,
             group_limit: params.group_limit,
+            group_max_candidates: params.group_max_candidates,
             group_missing_values: params.group_missing_values,
             hidden_hits: params.hidden_hits,
             highlight_affix_num_tokens: params.highlight_affix_num_tokens,
@@ -173,6 +189,7 @@ where
             include_fields: params.include_fields,
             infix: params.infix,
             limit: params.limit,
+            limit_hits: params.limit_hits,
             max_candidates: params.max_candidates,
             max_extra_prefix: params.max_extra_prefix,
             max_extra_suffix: params.max_extra_suffix,
@@ -180,6 +197,7 @@ where
             max_filter_by_candidates: params.max_filter_by_candidates,
             min_len_1typo: params.min_len_1typo,
             min_len_2typo: params.min_len_2typo,
+            nl_query_prompt_cache_ttl: params.nl_query_prompt_cache_ttl,
             num_typos: params.num_typos,
             offset: params.offset,
             curation_tags: params.curation_tags,
@@ -197,6 +215,7 @@ where
             query_by_weights: params.query_by_weights,
             remote_embedding_num_tries: params.remote_embedding_num_tries,
             remote_embedding_timeout_ms: params.remote_embedding_timeout_ms,
+            rerank_hybrid_matches: params.rerank_hybrid_matches,
             search_cutoff_ms: params.search_cutoff_ms,
             snippet_threshold: params.snippet_threshold,
             sort_by: params.sort_by,

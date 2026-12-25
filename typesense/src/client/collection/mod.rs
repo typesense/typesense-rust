@@ -68,6 +68,7 @@ where
         &self,
     ) -> Result<models::CollectionResponse, Error<collections_api::DeleteCollectionError>> {
         let params = collections_api::DeleteCollectionParams {
+            compact_store: None,
             collection_name: self.collection_name.as_ref().into(),
         };
         execute_wrapper!(self, collections_api::delete_collection, params)

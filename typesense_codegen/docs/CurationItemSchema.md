@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **effective_to_ts** | Option<**i32**> | A Unix timestamp that indicates the date/time until which the curation will be active. You can use this to create rules that stop applying after a period of time.  | [optional]
 **stop_processing** | Option<**bool**> | When set to true, curation processing will stop at the first matching rule. When set to false curation processing will continue and multiple curation actions will be triggered in sequence. Curations are processed in the lexical sort order of their id field.  | [optional]
 **id** | **String** |  | 
+**diversity** | Option<[**models::CurationItemCreateSchemaDiversity**](CurationItemCreateSchema_diversity.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

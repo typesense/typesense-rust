@@ -31,6 +31,8 @@ impl<'c> Collections<'c> {
         schema: models::CollectionSchema<'_>,
     ) -> Result<models::CollectionResponse, Error<collections_api::CreateCollectionError>> {
         let params = collections_api::CreateCollectionParams {
+            src_name: None,
+            copy_documents: None,
             collection_schema: schema,
         };
         execute_wrapper!(self, collections_api::create_collection, params)
