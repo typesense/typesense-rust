@@ -114,6 +114,7 @@ mod curation_sets;
 mod key;
 mod keys;
 mod multi_search;
+mod nl_search_models;
 mod operations;
 mod preset;
 mod presets;
@@ -920,6 +921,21 @@ impl Client {
     #[inline]
     pub fn multi_search(&self) -> multi_search::MultiSearch<'_> {
         multi_search::MultiSearch::new(self)
+    }
+
+    /// Manage natural language search models.
+    #[inline]
+    pub fn nl_search_models(&self) -> nl_search_models::NlSearchModels<'_> {
+        nl_search_models::NlSearchModels { client: self }
+    }
+
+    /// Manage a natural language search model by ID.
+    #[inline]
+    pub fn nl_search_model<'a>(&'a self, model_id: &'a str) -> nl_search_models::NlSearchModel<'a> {
+        nl_search_models::NlSearchModel {
+            client: self,
+            model_id,
+        }
     }
 
     /// Provides access to top-level, non-namespaced API endpoints like `health` and `debug`.
